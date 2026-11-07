@@ -757,3 +757,1038 @@ footer p {
   background-size: 1000px 100%;
   animation: shimmer 2s infinite;
 }
+
+
+/* ===== EXPANSIÓN POKÉD&D 2.5: BUSCADOR, ARQUETIPOS Y HOJA DE PERSONAJE ===== */
+
+.nav-link-btn {
+  background: transparent;
+  border: none;
+  color: var(--pergamino);
+  font-family: 'MedievalSharp', cursive;
+  font-size: 0.95em;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  transition: all 0.3s;
+}
+
+.nav-link-btn:hover,
+.nav-link-btn.active {
+  color: var(--oro-brillante);
+  background: rgba(212, 175, 55, 0.14);
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.45);
+}
+
+.footer-link-btn {
+  background: transparent;
+  border: none;
+  color: var(--oro-brillante);
+  font-family: 'MedievalSharp', cursive;
+  font-size: 1em;
+  cursor: pointer;
+}
+
+.footer-link-btn:hover {
+  color: white;
+}
+
+.pill-gold {
+  display: inline-block;
+  background: rgba(139, 106, 61, 0.16);
+  border: 1px solid var(--oro);
+  color: #4a332d;
+  padding: 6px 16px;
+  border-radius: 999px;
+  font-weight: bold;
+  font-size: 0.9em;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* Tarjetas de acceso directo en portada */
+.hero-cta-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1020px;
+  width: 100%;
+  margin-top: 40px;
+  z-index: 3;
+}
+
+.hero-cta-card {
+  background: rgba(255, 255, 255, 0.88);
+  border: 2px solid var(--oro);
+  border-radius: 12px;
+  padding: 24px 20px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.3s;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.hero-cta-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--oro-brillante);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+}
+
+.cta-icon {
+  font-size: 2.2em;
+  margin-bottom: 8px;
+}
+
+.hero-cta-card h3 {
+  font-size: 1.25em;
+  margin-bottom: 8px;
+}
+
+.hero-cta-card p {
+  font-size: 0.96em;
+  line-height: 1.5;
+  margin-bottom: 14px;
+}
+
+.cta-action-text {
+  font-family: 'MedievalSharp', cursive;
+  color: var(--oro);
+  font-weight: bold;
+  font-size: 0.95em;
+}
+
+/* Todos los 18 tipos Pokémon */
+.type-electric { background: #f1c40f; color: #2b2b2b; }
+.type-ice { background: #5dade2; color: white; }
+.type-fighting { background: #c0392b; color: white; }
+.type-poison { background: #8e44ad; color: white; }
+.type-ground { background: #d35400; color: white; }
+.type-flying { background: #7fb3d5; color: #1b2631; }
+.type-psychic { background: #e84393; color: white; }
+.type-bug { background: #7d9f2b; color: white; }
+.type-rock { background: #93784b; color: white; }
+.type-ghost { background: #5b4b8a; color: white; }
+.type-dragon { background: #4834d4; color: white; }
+.type-dark { background: #343434; color: white; }
+.type-steel { background: #7f8c8d; color: white; }
+.type-fairy { background: #f368e0; color: white; }
+
+.card-back-btn {
+  background: white;
+  color: #4a332d;
+  border: 2px solid white;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-family: 'MedievalSharp', cursive;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.25s;
+}
+
+.card-back-btn:hover {
+  background: #2b2b2b;
+  color: var(--oro-brillante);
+}
+
+/* Panel de Ideas Clásicas para Principiantes */
+.starter-ideas-panel {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.8), rgba(226, 215, 197, 0.85));
+  border: 3px solid var(--oro);
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 30px;
+}
+
+.starter-ideas-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.starter-ideas-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.starter-idea-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid rgba(139, 106, 61, 0.45);
+  border-radius: 10px;
+  padding: 15px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.25s;
+  font-family: inherit;
+  color: var(--oscuro);
+}
+
+.starter-idea-card:hover,
+.starter-idea-card.selected {
+  border-color: var(--oro-brillante);
+  background: #fffdf8;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(139, 106, 61, 0.22);
+}
+
+.starter-idea-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.starter-idea-top img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+}
+
+.starter-badge {
+  display: inline-block;
+  background: var(--oro);
+  color: white;
+  font-size: 0.75em;
+  padding: 2px 8px;
+  border-radius: 99px;
+  margin-bottom: 4px;
+}
+
+.starter-idea-top h4 {
+  font-size: 1.25em;
+  color: #4a332d;
+}
+
+.starter-hook {
+  display: block;
+  font-size: 0.9em;
+  color: var(--oro);
+}
+
+.starter-idea-card p {
+  font-size: 0.88em;
+  line-height: 1.45;
+}
+
+/* Barra de Búsqueda */
+.search-bar-box {
+  background: rgba(255, 255, 255, 0.78);
+  border: 2px solid var(--oro);
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 30px;
+}
+
+.pokemon-search-form {
+  display: flex;
+  gap: 12px;
+}
+
+.pokemon-search-form input {
+  flex: 1;
+}
+
+.search-filters-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 0.95em;
+}
+
+.checkbox-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.alert-error {
+  background: #fdecea;
+  border: 2px solid #e74c3c;
+  color: #922b21;
+  padding: 15px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+/* Ficha de Builds del Pokémon */
+.pokemon-dnd-sheet-card {
+  background: linear-gradient(180deg, #fffdf9 0%, #f5efe2 100%);
+  border: 4px double var(--oro);
+  border-radius: 14px;
+  padding: 30px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.18);
+}
+
+.sheet-pokemon-identity {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.sheet-artwork-frame {
+  position: relative;
+  width: 155px;
+  height: 155px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.22) 0%, transparent 70%);
+  border: 2px solid var(--oro);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+.sheet-artwork-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.pokedex-num {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  font-weight: bold;
+  font-size: 0.85em;
+  color: var(--oro);
+}
+
+.type-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.stat-pill {
+  background: var(--pergamino-oscuro);
+  border: 1px solid var(--oro);
+  padding: 6px 12px;
+  border-radius: 99px;
+  font-size: 0.88em;
+  font-weight: bold;
+}
+
+.species-trait-text {
+  font-size: 1.05em;
+  max-width: 720px;
+}
+
+.beginner-tip-banner {
+  margin-top: 18px;
+  background: rgba(212, 175, 55, 0.16);
+  border-left: 5px solid var(--oro);
+  padding: 12px 18px;
+  border-radius: 6px;
+}
+
+/* Strip de 6 Atributos D&D */
+.ability-scores-strip {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.ability-box {
+  background: white;
+  border: 2px solid var(--oro);
+  border-radius: 10px;
+  padding: 12px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ability-label {
+  font-size: 0.8em;
+  text-transform: uppercase;
+  font-weight: bold;
+  color: #5c4328;
+}
+
+.ability-score {
+  font-size: 1.75em;
+  font-family: 'Cinzel Decorative', serif;
+  color: #2b2b2b;
+  line-height: 1.2;
+}
+
+.ability-mod {
+  background: var(--oro);
+  color: white;
+  padding: 2px 10px;
+  border-radius: 99px;
+  font-size: 0.85em;
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+.ability-mini-tip {
+  font-size: 0.72em;
+  color: #666;
+  margin-top: 6px;
+  line-height: 1.25;
+}
+
+/* Pestañas de Builds */
+.build-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.build-tab-btn {
+  background: var(--pergamino);
+  border: 2px solid var(--oro);
+  border-radius: 10px;
+  padding: 14px 16px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: all 0.25s;
+  font-family: inherit;
+}
+
+.build-tab-btn:hover,
+.build-tab-btn.active {
+  background: linear-gradient(135deg, #3a2a1d 0%, #241911 100%);
+  color: var(--pergamino);
+  border-color: var(--oro-brillante);
+}
+
+.build-option-num {
+  font-size: 0.78em;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--oro-brillante);
+  font-weight: bold;
+}
+
+.build-difficulty-tag {
+  font-size: 0.82em;
+  opacity: 0.9;
+}
+
+.active-build-panel {
+  background: white;
+  border: 2px solid var(--oro);
+  border-radius: 12px;
+  padding: 25px;
+}
+
+.active-build-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.build-role-pill {
+  display: inline-block;
+  background: #3a2a1d;
+  color: var(--oro-brillante);
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-size: 0.85em;
+  font-weight: bold;
+}
+
+.build-summary-paragraph {
+  font-size: 1.1em;
+  margin-bottom: 20px;
+}
+
+.build-details-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.build-detail-box {
+  background: var(--pergamino);
+  border: 1px solid var(--oro);
+  border-radius: 8px;
+  padding: 18px;
+}
+
+.build-detail-box h4 {
+  margin-bottom: 10px;
+  color: #4a332d;
+}
+
+.build-detail-box ul {
+  padding-left: 18px;
+  line-height: 1.75;
+}
+
+.roleplay-hook-bar {
+  margin-top: 18px;
+  background: #2b2118;
+  color: var(--pergamino);
+  padding: 14px 18px;
+  border-radius: 8px;
+  font-style: italic;
+}
+
+/* Catálogo Mini Grid */
+.catalog-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+  gap: 14px;
+}
+
+.catalog-mini-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid rgba(139, 106, 61, 0.4);
+  border-radius: 10px;
+  padding: 14px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s;
+  font-family: inherit;
+}
+
+.catalog-mini-card:hover,
+.catalog-mini-card.active {
+  border-color: var(--oro-brillante);
+  transform: translateY(-4px);
+  background: white;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.catalog-mini-card img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+}
+
+.curated-star {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  background: var(--oro-brillante);
+  color: #1a1414;
+  font-size: 0.68em;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.mini-number {
+  font-size: 0.78em;
+  color: #777;
+}
+
+.catalog-mini-card small {
+  font-size: 0.75em;
+  color: var(--oro);
+  margin-top: 4px;
+  line-height: 1.25;
+}
+
+/* Vista de Arquetipos */
+.archetypes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+}
+
+.archetype-category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.archetype-meta-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.adaptation-rule-callout {
+  margin: 16px 0;
+  background: rgba(212, 175, 55, 0.14);
+  border-left: 4px solid var(--oro);
+  padding: 12px 16px;
+  border-radius: 6px;
+}
+
+.subclasses-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.subclass-chip {
+  background: #3a2a1d;
+  color: var(--pergamino);
+  padding: 4px 12px;
+  border-radius: 99px;
+  font-size: 0.85em;
+}
+
+.archetype-examples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 18px;
+}
+
+.archetype-pokemon-card {
+  background: white;
+  border: 2px solid var(--oro);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.archetype-card-top {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.archetype-card-top img {
+  width: 84px;
+  height: 84px;
+  object-fit: contain;
+}
+
+.subclass-label {
+  font-size: 0.85em;
+  color: var(--oro);
+  font-weight: bold;
+}
+
+.archetype-concept {
+  font-size: 0.95em;
+  margin-bottom: 12px;
+}
+
+.archetype-combo-box {
+  background: var(--pergamino);
+  border: 1px solid rgba(139, 106, 61, 0.4);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.9em;
+  margin-bottom: 14px;
+}
+
+.archetype-card-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vibe-tag {
+  font-size: 0.85em;
+  font-style: italic;
+  color: #555;
+}
+
+.archetype-card-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-outline-gold {
+  flex: 1;
+  background: transparent;
+  border: 2px solid var(--oro);
+  color: #4a332d;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-family: inherit;
+}
+
+.btn-outline-gold:hover {
+  background: var(--oro);
+  color: white;
+}
+
+.btn-solid-gold-sm {
+  background: linear-gradient(135deg, var(--oro) 0%, var(--oro-brillante) 100%);
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-family: inherit;
+}
+
+/* Vista de Guía y Hoja de Personaje */
+.steps-stepper {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.step-pill-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--pergamino);
+  border: 2px solid var(--oro);
+  border-radius: 99px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: bold;
+}
+
+.step-pill-btn.active {
+  background: #3a2a1d;
+  color: var(--oro-brillante);
+  border-color: var(--oro-brillante);
+}
+
+.step-num-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--oro);
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85em;
+}
+
+.step-detail-card {
+  background: white;
+  border: 2px solid var(--oro);
+  border-radius: 10px;
+  padding: 24px;
+}
+
+.step-checklist {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+}
+
+.backgrounds-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  gap: 18px;
+}
+
+.background-card {
+  background: rgba(255, 255, 255, 0.88);
+  border: 2px solid var(--oro);
+  border-radius: 10px;
+  padding: 18px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+
+.background-card:hover,
+.background-card.selected {
+  border-color: var(--oro-brillante);
+  background: white;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.14);
+}
+
+.bg-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.bg-evolution-box {
+  background: var(--pergamino);
+  border-left: 3px solid var(--oro);
+  padding: 8px 12px;
+  font-size: 0.88em;
+  border-radius: 4px;
+}
+
+/* Workbench y Hoja de Personaje */
+.character-sheet-workbench {
+  background: #241b14;
+  border: 4px solid var(--oro);
+  border-radius: 14px;
+  padding: 25px;
+}
+
+.workbench-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.tooltip-toggle-label {
+  color: var(--pergamino);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.workbench-presets-bar {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 10px;
+  padding: 14px;
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.preset-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  color: var(--pergamino);
+}
+
+.preset-chip-btn {
+  background: var(--pergamino);
+  border: 1px solid var(--oro);
+  padding: 6px 12px;
+  border-radius: 99px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.88em;
+  font-weight: bold;
+}
+
+.preset-chip-btn:hover {
+  background: var(--oro-brillante);
+  color: white;
+}
+
+.sheet-quick-poke-form {
+  display: flex;
+  gap: 10px;
+}
+
+.sheet-quick-poke-form input {
+  flex: 1;
+  padding: 10px 14px;
+}
+
+.dnd-parchment-sheet {
+  background: var(--pergamino);
+  border: 4px double var(--oro);
+  border-radius: 12px;
+  padding: 28px;
+  color: var(--oscuro);
+}
+
+.dnd-sheet-top-banner {
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  flex-wrap: wrap;
+  border-bottom: 2px solid var(--oro);
+  padding-bottom: 20px;
+}
+
+.dnd-sheet-avatar {
+  width: 125px;
+  height: 125px;
+  background: white;
+  border: 3px solid var(--oro);
+  border-radius: 12px;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dnd-sheet-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.dnd-sheet-title-fields {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.sheet-field-group label {
+  display: block;
+  font-size: 0.78em;
+  text-transform: uppercase;
+  font-weight: bold;
+  color: #5c4328;
+  margin-bottom: 4px;
+}
+
+.sheet-field-group input,
+.sheet-field-group select {
+  width: 100%;
+  padding: 10px;
+  background: white;
+  border: 2px solid var(--oro);
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.sheet-static-val {
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 2px solid var(--oro);
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.sheet-coach-note {
+  margin-top: 16px;
+  background: #fff8dc;
+  border: 1px dashed var(--oro);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.92em;
+}
+
+.dnd-combat-vitals-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.vital-badge-box {
+  background: white;
+  border: 2px solid var(--oro);
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.vital-title {
+  font-size: 0.78em;
+  font-weight: bold;
+  color: #5c4328;
+}
+
+.vital-badge-box strong {
+  font-size: 1.65em;
+  font-family: 'Cinzel Decorative', serif;
+}
+
+.vital-badge-box small {
+  font-size: 0.75em;
+  color: #666;
+}
+
+.dnd-sheet-columns {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.dnd-sheet-col {
+  background: rgba(255, 255, 255, 0.8);
+  border: 2px solid var(--oro);
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.sheet-mini-help {
+  background: #fff8dc;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.88em;
+  margin: 8px 0 12px;
+}
+
+.sheet-moves-list {
+  padding-left: 18px;
+  line-height: 1.75;
+}
+
+.sheet-story-box {
+  background: var(--pergamino);
+  border: 1px solid var(--oro);
+  border-radius: 8px;
+  padding: 14px;
+  margin-top: 10px;
+}
+
+@media (max-width: 900px) {
+  .hero-cta-cards,
+  .starter-ideas-grid,
+  .build-details-grid,
+  .dnd-sheet-columns {
+    grid-template-columns: 1fr;
+  }
+  .ability-scores-strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .dnd-combat-vitals-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .pokemon-search-form {
+    flex-direction: column;
+  }
+}
+
+@media print {
+  nav,
+  footer,
+  .scroll-top,
+  .workbench-toolbar,
+  .workbench-presets-bar,
+  .steps-stepper,
+  .step-detail-card,
+  .backgrounds-grid {
+    display: none !important;
+  }
+  .book-container,
+  .character-sheet-workbench,
+  .dnd-parchment-sheet {
+    box-shadow: none !important;
+    border: 1px solid #000 !important;
+    background: white !important;
+    padding: 10px !important;
+  }
+}
