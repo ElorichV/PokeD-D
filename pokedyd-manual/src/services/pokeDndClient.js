@@ -1,6 +1,6 @@
 import { CURATED_POKEMON_PROFILES, TYPE_LABELS_ES } from '../data/curatedPokemonBuilds';
 
-const DOTNET_API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5266/api/pokemondnd';
+const DOTNET_API_BASE = import.meta.env.VITE_API_URL || '/api/pokednd';
 const POKEAPI_BASE = 'https://pokeapi.co/api/v2';
 
 let cachedFullIndex = null;

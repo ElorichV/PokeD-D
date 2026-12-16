@@ -15,6 +15,17 @@ public class PokeDndController : ControllerBase
         _pokeDndService = pokeDndService;
     }
 
+    [HttpGet("health")]
+    public ActionResult GetHealth()
+    {
+        return Ok(new
+        {
+            status = "ok",
+            service = "PokeDND API",
+            framework = System.Runtime.InteropServices.RuntimeInformation.FrameworkDescription
+        });
+    }
+
     [HttpGet("catalog")]
     public async Task<ActionResult<List<CatalogPokemonSummary>>> GetCatalog(
         [FromQuery] string? search = null,

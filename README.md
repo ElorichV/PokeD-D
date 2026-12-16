@@ -18,12 +18,12 @@ Aplicación web interactiva para **PokeD&D** (inspirada en https://pokedyd.onlin
 
 ## 📁 Estructura del Proyecto
 
-- **`PokeDND/`**: Backend API en ASP.NET Core (.NET 8) con caché en memoria, integración con PokéAPI y motor de adaptación D&D (`/api/pokemondnd/catalog` y `/api/pokemondnd/pokemon/{nameOrId}`).
-- **`pokedyd-manual/`**: Frontend en React 19 + Vite 7 con cliente híbrido (consume el backend `.NET` y cuenta con fallback directo a `PokéAPI`).
+- **`PokeDND/`**: Backend API en ASP.NET Core (.NET 9) con caché en memoria, integración con PokéAPI y motor de adaptación D&D (`/api/pokednd/catalog`, `/api/pokednd/pokemon/{nameOrId}` y `/api/pokednd/health`).
+- **`pokedyd-manual/`**: Frontend en React 19 + Vite 7 con cliente híbrido (consume el backend `.NET` y cuenta con fallback directo a `PokéAPI`), Hoja de Personaje Oficial PokeD&D 2026 con las 18 habilidades, salvaciones, Move Power y animación de rellenado en directo.
 
 ## 🚀 Cómo Ejecutar
 
-### 1. Backend (.NET 8)
+### 1. Backend (.NET 9)
 ```bash
 cd PokeDND
 dotnet run

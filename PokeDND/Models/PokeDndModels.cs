@@ -9,6 +9,16 @@ public record DndAbilityScores(
     int Cha
 );
 
+public record PokemonMoveDetail(
+    string Name,
+    string Range,
+    string CastingTime,
+    string MovePower,
+    string Damage,
+    string Description,
+    string AdditionalEffect
+);
+
 public record PokemonBuildOption(
     string Id,
     string Title,
@@ -23,7 +33,9 @@ public record PokemonBuildOption(
     string HitDie,
     List<string> SignatureMoves,
     List<string> DndSynergies,
-    string RoleplayHook
+    string RoleplayHook,
+    List<string>? SavingThrows = null,
+    List<PokemonMoveDetail>? DetailedMoves = null
 );
 
 public record PokemonDndProfile(

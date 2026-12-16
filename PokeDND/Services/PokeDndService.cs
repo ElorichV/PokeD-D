@@ -228,7 +228,14 @@ public class PokeDndService
                 HitDie: "1d8",
                 SignatureMoves: ["Ataque Rápido (Acción Adicional)", "Danza Espada (+2 al daño por turno)", "Golpe Crítico Elemental"],
                 DndSynergies: ["Ataque Furtivo / Artes Marciales", "Evasión ante áreas elementales", "Paso Ligero en cuadrícula"],
-                RoleplayHook: $"Un explorador ágil de tipo {typeLabel} que confía en sus reflejos antes que en la fuerza bruta."
+                RoleplayHook: $"Un explorador ágil de tipo {typeLabel} que confía en sus reflejos antes que en la fuerza bruta.",
+                SavingThrows: types.Contains("fighting") ? ["Fuerza", "Destreza"] : ["Destreza", "Inteligencia"],
+                DetailedMoves:
+                [
+                    new PokemonMoveDetail("Ataque Rápido", "15 pies", "1 Acción Adicional", "+5", $"1d6 + DES ({typeLabel})", "Acometida relámpago que no provoca ataques de oportunidad.", "Gana ventaja si actúas antes que el objetivo."),
+                    new PokemonMoveDetail("Danza Espada", "Personal", "1 Acción Adicional", "—", "Potenciador", "Afila tus reflejos y técnica ofensiva.", "+2 al daño de tus ataques durante 1 minuto."),
+                    new PokemonMoveDetail("Golpe Crítico Elemental", "5 pies (Melee)", "1 Acción", "+5", $"2d6 + DES ({typeLabel})", "Ataque preciso a puntos vitales del enemigo.", "Crítico con 19-20 si tienes ventaja.")
+                ]
             ));
         }
         else if (!isPhysical)
@@ -247,7 +254,14 @@ public class PokeDndService
                 HitDie: "1d6",
                 SignatureMoves: ["Rayo / Pulso Elemental (Truco 1d10)", "Estallido de Energía (Área 3d8)", "Escudo Místico (Reacción)"],
                 DndSynergies: ["Metamagia: Conjuro Potenciado", "Recuperación Arcana", $"Afinidad Elemental ({typeLabel})"],
-                RoleplayHook: $"Un canalizador innato de energía {typeLabel} cuyas emociones hacen vibrar el ambiente."
+                RoleplayHook: $"Un canalizador innato de energía {typeLabel} cuyas emociones hacen vibrar el ambiente.",
+                SavingThrows: ["Constitución", "Carisma"],
+                DetailedMoves:
+                [
+                    new PokemonMoveDetail("Pulso Elemental", "90 pies", "1 Acción", "+5", $"1d10 ({typeLabel})", "Descarga elemental dirigida a un objetivo.", "Ignora cobertura media."),
+                    new PokemonMoveDetail("Estallido de Energía", "60 pies (Radio 15)", "1 Acción", "CD 13", $"3d8 ({typeLabel})", "Explosión elemental en área.", "Salvación de DES para mitad de daño."),
+                    new PokemonMoveDetail("Escudo Místico", "Personal", "1 Reacción", "—", "+5 CA", "Barrera elemental instantánea al recibir un golpe.", "Dura hasta el inicio de tu próximo turno.")
+                ]
             ));
         }
         else
@@ -266,7 +280,14 @@ public class PokeDndService
                 HitDie: "1d10",
                 SignatureMoves: ["Golpe Divino Elemental (+2d8)", "Embate Pesado (Derribo)", "Defensa Férrea (+2 CA)"],
                 DndSynergies: ["Estilo de Combate Defensivo", "Tomar Aliento / Imposición de Manos", "Ataque Extra"],
-                RoleplayHook: $"Un guardián veterano que jamás retrocede cuando su grupo está en peligro."
+                RoleplayHook: $"Un guardián veterano que jamás retrocede cuando su grupo está en peligro.",
+                SavingThrows: ["Sabiduría", "Carisma"],
+                DetailedMoves:
+                [
+                    new PokemonMoveDetail("Golpe Divino Elemental", "5 pies (Melee)", "1 Acción", "+5", $"1d8 + FUE + 2d8 ({typeLabel})", "Impacto cuerpo a cuerpo cargado de energía.", "Puedes añadir daño extra tras confirmar impacto."),
+                    new PokemonMoveDetail("Embate Pesado", "5 pies (Melee)", "1 Acción", "+5", $"1d10 + FUE ({typeLabel})", "Carga frontal que desestabiliza al rival.", "Salvación de FUE o queda Derribado."),
+                    new PokemonMoveDetail("Defensa Férrea", "Personal", "1 Acción Adicional", "—", "+2 CA", "Refuerza tu coraza natural.", "Otorga ventaja en la próxima salvación de CON.")
+                ]
             ));
         }
 
@@ -284,7 +305,14 @@ public class PokeDndService
             HitDie: isTanky ? "1d12" : "1d10",
             SignatureMoves: ["Marca del Cazador / Maldición", "Rugido Intimidante", "Contraataque Instintivo"],
             DndSynergies: ["Resistencia en Furia o Aura Protectora", "Ventaja en iniciativa y rastreo"],
-            RoleplayHook: $"Un combatiente curtido en batallas difíciles con un estilo propio e impredecible."
+            RoleplayHook: $"Un combatiente curtido en batallas difíciles con un estilo propio e impredecible.",
+            SavingThrows: isTanky ? ["Fuerza", "Constitución"] : ["Destreza", "Sabiduría"],
+            DetailedMoves:
+            [
+                new PokemonMoveDetail("Marca del Cazador", "60 pies", "1 Acción Adicional", "—", "+1d6 extra", "Fija tu vista en un objetivo prioritario.", "Ventaja en pruebas de Percepción/Supervivencia para rastrearlo."),
+                new PokemonMoveDetail("Rugido Intimidante", "30 pies (Cono)", "1 Acción", "CD 13", "Estado", "Bramido cargado de presencia combativa.", "Salvación de SAB o queda Asustado 1 turno."),
+                new PokemonMoveDetail("Contraataque Instintivo", "5 pies", "1 Reacción", "+5", $"1d8 + Mod ({typeLabel})", "Responde al instante cuando un enemigo falla.", "Solo 1 vez por ronda.")
+            ]
         ));
 
         return list;

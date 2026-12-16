@@ -24,3 +24,8 @@ dist/
 # OS
 .DS_Store
 Thumbs.db
+
+tunnel.log
+
+# Reference PDFs (local only, ~470MB)
+Manuales e info/
